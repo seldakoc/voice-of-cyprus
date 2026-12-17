@@ -1,0 +1,44 @@
+# Dependencies and generated output
+node_modules/
+dist/
+build/
+coverage/
+
+# Local environment files (keep the safe template tracked)
+.env
+.env.*
+!.env.example
+
+# Logs and runtime files
+*.log
+logs/
+*.pid
+*.pid.lock
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# Editor and operating-system files
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# Local caches and temporary files
+.vite/
+.cache/
+.tmp/
+tmp/
+temp/
+*.local
+
+# Credentials and private keys
+*.pem
+*.key
+*.p12
+*.pfx
+credentials.json
+service-account*.json

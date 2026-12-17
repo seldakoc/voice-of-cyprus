@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Voice of Cyprus - AI-Powered Citizen Participation Platform" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <link rel="apple-touch-icon" href="/icon-192.png" />
+    <meta name="theme-color" content="#12284c" />
+    <title>Voice of Cyprus</title>
+    <script>
+      // Apply saved theme and accessibility settings before the first paint (no light/dark flash).
+      (function () {
+        try {
+          var get = function (k) { var v = localStorage.getItem('voc:' + k); return v ? JSON.parse(v) : null; };
+          var d = document.documentElement.dataset;
+          var theme = get('theme');
+          d.theme = theme === 'dark' || theme === 'light' ? theme : (window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+          var a = get('a11y') || {};
+          d.text = a.text || 'normal';
+          d.contrast = a.contrast ? 'high' : 'normal';
+          d.motion = a.motion ? 'reduce' : 'normal';
+        } catch (e) {}
+      })();
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>
